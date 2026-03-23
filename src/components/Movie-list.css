@@ -1,0 +1,101 @@
+.card-header.bg-gradient {
+  background: linear-gradient(90deg, #1e3c72, #2a5298);
+  color: #fff;
+}
+
+#movie-list .card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#movie-list .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+.movie-section {
+  position: relative;
+  padding: 40px 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(270deg, #1e3c72, #2a5298, #ff416c, #ff4b2b);
+  background-size: 800% 800%;
+  animation: gradientAnimation 20s ease infinite;
+}
+
+/* Gradient animasiya */
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ulduzlar */
+.movie-section::before,
+.movie-section::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(white, transparent) repeat;
+  background-size: 50px 50px;
+  opacity: 0.2;
+  animation: starsAnimation 60s linear infinite;
+  z-index: 0;
+}
+
+.movie-section::after {
+  animation-duration: 120s;
+  opacity: 0.15;
+}
+
+@keyframes starsAnimation {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); }
+}
+
+/* Sparkles (parlayan hissəciklər) */
+.movie-section .sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  animation: sparkleAnimation 3s infinite ease-in-out;
+}
+
+@keyframes sparkleAnimation {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* Nebula effekti */
+.movie-section .nebula {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+  filter: blur(80px);
+  animation: nebulaMove 40s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes nebulaMove {
+  from { transform: translate(-50px, -50px); }
+  to { transform: translate(50px, 50px); }
+}
+
+/* Kartların hover effekti */
+.movie-section .card {
+  position: relative;
+  z-index: 1;
+  background: rgba(0,0,0,0.7);
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-section .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}

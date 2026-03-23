@@ -1,0 +1,19 @@
+import React, { useContext } from "react";
+import { NavLink, Outlet } from "react-router";
+import Navbar from "../components/Navbar";
+import { ThemeContext } from "../contexts/ThemeContext";
+
+const MainLayout = () => {
+  const { theme } = useContext(ThemeContext);
+  const color = theme === "dark" ? "bg-dark text-white" : "bg-light text-dark";
+  return (
+    <>
+      <Navbar />
+      <main className={color}>
+        <Outlet />
+      </main>
+    </>
+  );
+};
+
+export default MainLayout;
